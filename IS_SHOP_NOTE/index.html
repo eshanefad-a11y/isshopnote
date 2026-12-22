@@ -1,815 +1,846 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#f8fafc" />
-  <title>IS SHOP NOTE · ThinkPad T480</title>
-  <link rel="icon" href="logo.png" type="image/png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IS SHOP NOTE</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Hind Siliguri for crisp Bangla & Inter for English numbers/terms -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #0077c8;
-      --primary-dark: #005fa3;
-      --primary-light: #e8f4fc;
-      --accent: #e11d48;
-      --accent-hover: #be123c;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --success: #059669;
-      --warning: #d97706;
-      --radius: 14px;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100dvh;
-      padding-bottom: 40px;
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
     }
-
-    /* Header */
-    .header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: var(--shadow-sm);
+    ::-webkit-scrollbar-track {
+      background: #f4f7fb;
     }
-
-    .logo {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .header-text h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-    }
-
-    .header-text p {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
-
-    /* Container */
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Intro card */
-    .intro {
-      background: var(--primary-light);
-      border: 1px solid #cce4f5;
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-      color: #0c4a6e;
-    }
-
-    /* Tips box */
-    .tips {
-      background: #0f172a;
-      color: #f1f5f9;
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 20px;
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
-
-    .tips strong {
-      color: #38bdf8;
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
-
-    /* Add button */
-    .btn-add {
-      display: block;
-      width: 100%;
-      background: var(--accent);
-      color: white;
-      border: none;
-      border-radius: 12px;
-      padding: 15px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 20px;
-      transition: background 0.2s;
-    }
-
-    .btn-add:hover,
-    .btn-add:active {
-      background: var(--accent-hover);
-    }
-
-    /* Shop list */
-    .shop-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .shop-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.2s;
-    }
-
-    .shop-card:hover {
-      box-shadow: var(--shadow);
-    }
-
-    .shop-header {
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      cursor: pointer;
-      gap: 10px;
-    }
-
-    .shop-info h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .shop-meta {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-    }
-
-    .shop-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 20px;
-      white-space: nowrap;
-    }
-
-    .badge-low {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .badge-mid {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .badge-high {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .shop-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      transition: all 0.15s;
-    }
-
-    .icon-btn:hover {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    .icon-btn.delete:hover {
-      background: #fee2e2;
-      color: var(--accent);
-    }
-
-    /* Expanded details */
-    .shop-details {
-      display: none;
-      border-top: 1px solid var(--border);
-      padding: 14px 16px 16px;
-      background: #fafbfc;
-    }
-
-    .shop-card.open .shop-details {
-      display: block;
-    }
-
-    .note-text {
-      font-size: 0.9rem;
-      color: var(--text);
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      background: white;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .checklist-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .checklist {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.88rem;
-      padding: 6px 0;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .check-item input {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--primary);
-      flex-shrink: 0;
-    }
-
-    .check-item.checked {
-      color: var(--success);
-      text-decoration: line-through;
-      opacity: 0.8;
-    }
-
-    .battery-report {
-      margin-top: 12px;
-      font-size: 0.85rem;
-    }
-
-    .battery-report label {
-      display: block;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .battery-report input {
-      width: 100%;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      background: white;
-    }
-
-    /* Empty state */
-    .empty {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-muted);
-      background: var(--card);
-      border-radius: var(--radius);
-      border: 2px dashed var(--border);
-    }
-
-    .empty p {
-      font-size: 0.95rem;
-    }
-
-    /* Modal / Form */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      z-index: 200;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
-    }
-
-    .modal-overlay.show {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--card);
-      width: 100%;
-      max-width: 480px;
-      border-radius: 20px 20px 0 0;
-      max-height: 92dvh;
-      overflow-y: auto;
-      padding: 20px 18px 30px;
-      animation: slideUp 0.25s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .modal-header h2 {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-
-    .close-btn {
-      width: 36px;
-      height: 36px;
-      border: none;
-      background: var(--bg);
-      border-radius: 50%;
-      font-size: 1.3rem;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
-      background: white;
-      color: var(--text);
-      transition: border-color 0.15s;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(0, 119, 200, 0.15);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 0;
-      font-size: 0.95rem;
-    }
-
-    .checkbox-row input {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--primary);
-    }
-
-    .form-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .btn {
-      flex: 1;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-primary {
-      background: var(--text);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: #1e293b;
-    }
-
-    .btn-secondary {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: #e2e8f0;
-    }
-
-    /* Footer */
-    .footer {
-      text-align: center;
-      padding: 24px 16px 10px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .footer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    /* Utility */
-    .price {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    @media (min-width: 500px) {
-      .modal {
-        border-radius: 16px;
-        margin-bottom: 20px;
-        max-height: 85vh;
-      }
-      .modal-overlay {
-        align-items: center;
-        padding: 20px;
-      }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
     }
   </style>
 </head>
-<body>
-  <!-- Header -->
-  <header class="header">
-    <img src="logo.png" alt="IS Logo" class="logo" />
-    <div class="header-text">
-      <h1>IS SHOP NOTE</h1>
-      <p>মাল্টিপ্ল্যান · ThinkPad T480</p>
-    </div>
-  </header>
+<body class="bg-[#f4f7fb] text-slate-900 min-h-screen pb-24">
 
-  <div class="container">
-    <!-- Intro -->
-    <div class="intro">
-      আগে শুধু <strong>দাম</strong> লিখে বেরিয়ে এসে বাকি তথ্য লিখো। সেরা এক-দুইটাতে ফিরে <strong>চেকলিস্ট</strong> ভরো। ফোনেই সেভ থাকবে।
-    </div>
-
-    <!-- Tips -->
-    <div class="tips">
-      <strong>মনে রাখো</strong>
-      T480s না। টাইপ <b>20L5</b> বা <b>20L6</b>। পাঁচ দোকানে শুধু দাম। তারপর সস্তা FHD পিসে ফিরে পুরো চেক। ব্যাটারি: <code>powercfg /batteryreport</code> — Full Charge + Design Capacity দেখো।
-    </div>
-
-    <!-- Add button -->
-    <button class="btn-add" onclick="openModal()">+ নতুন দোকান</button>
-
-    <!-- Shop list -->
-    <div id="shopList" class="shop-list"></div>
-
-    <div class="footer">
-      IS SHOP NOTE · ডেটা আপনার ফোনেই সেভ হয়
+  <!-- Toast Notification (No alert() used) -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] hidden transition-all duration-300">
+    <div id="toastMsg" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2 border border-slate-700 whitespace-nowrap">
     </div>
   </div>
 
-  <!-- Modal -->
-  <div class="modal-overlay" id="modal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 id="modalTitle">নতুন দোকান</h2>
-        <button class="close-btn" onclick="closeModal()">×</button>
-      </div>
-
-      <form id="shopForm" onsubmit="saveShop(event)">
-        <input type="hidden" id="editId" />
-
-        <div class="form-group">
-          <label>দোকানের নাম বা নম্বর</label>
-          <input type="text" id="shopName" placeholder="যেমন: ৩তলা, দোকান ১২" required />
+  <!-- Header (Light Theme with Vibrant Blue-Cyan Accent & IS Hexagonal Logo) -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-lg mx-auto px-4 pt-3.5 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Crisp Inline SVG Replica of Hexagonal Geometric "IS" Logo -->
+          <div class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-sky-50 border border-sky-100 p-1">
+            <svg viewBox="0 0 100 112" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="IS Logo">
+              <defs>
+                <linearGradient id="isLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00b4d8"/>
+                  <stop offset="45%" stop-color="#0096c7"/>
+                  <stop offset="100%" stop-color="#005b96"/>
+                </linearGradient>
+              </defs>
+              <!-- Left vertical bar ("I") -->
+              <polygon points="8,28 28,16 28,96 8,84" fill="url(#isLogoGrad)"/>
+              <polygon points="8,28 16,23 16,89 8,84" fill="#0077b6" opacity="0.25"/>
+              <!-- Right geometric ("S") inside hexagon silhouette -->
+              <path d="M35,12 L50,3 L92,28 L92,48 L54,26 L54,43 L92,65 L92,84 L50,109 L35,100 L35,66 L54,77 L54,84 L73,73 L73,68 L35,46 Z" fill="url(#isLogoGrad)"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg font-extrabold tracking-tight text-slate-900 leading-none truncate">
+              <span class="text-[#0077b6]">IS</span> SHOP NOTE
+            </h1>
+            <p class="text-[11px] font-medium text-slate-500 mt-1 truncate">মাল্টিপ্ল্যান ল্যাপটপ সার্ভে নোট</p>
+          </div>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label>দাম (টাকা)</label>
-            <input type="number" id="price" placeholder="24500" required min="1000" />
+        <button id="copySummaryBtn" class="bg-sky-50 hover:bg-sky-100 active:scale-95 transition text-[#0077b6] text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 border border-sky-200 shadow-sm shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          <span>কপি</span>
+        </button>
+      </div>
+
+      <!-- Segmented Tab Switcher -->
+      <div class="mt-3 bg-slate-100 p-1 rounded-2xl grid grid-cols-2 gap-1">
+        <button id="tabShops" class="tab-btn py-2 px-3 rounded-xl text-sm font-semibold transition-all bg-white text-[#0077b6] shadow-sm flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          <span>নোট তালিকা (<span id="shopCount">0</span>)</span>
+        </button>
+        <button id="tabChecklist" class="tab-btn py-2 px-3 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+          <span>চেকলিস্ট (<span id="checkProgress">0/8</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-lg mx-auto px-4 pt-4">
+
+    <!-- ==================== TAB 1: NOTES LIST ==================== -->
+    <section id="viewShops" class="space-y-3.5">
+
+      <!-- Search & Sort Bar -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          <input type="text" id="searchInput" placeholder="দোকান, ফ্লোর, মডেল বা নোট খুঁজুন..." class="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] shadow-sm">
+        </div>
+        <select id="sortSelect" class="px-2.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0096c7] shadow-sm shrink-0">
+          <option value="newest">নতুন আগে</option>
+          <option value="price_asc">কম দাম আগে</option>
+          <option value="price_desc">বেশি দাম আগে</option>
+          <option value="shortlisted">★ শর্টলিস্ট</option>
+        </select>
+      </div>
+
+      <!-- Shop Cards Container -->
+      <div id="shopListContainer" class="space-y-3.5">
+        <!-- Cards dynamically injected here -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-12 px-5 bg-white rounded-3xl border border-dashed border-slate-300 shadow-sm">
+        <div class="w-14 h-14 bg-sky-50 text-[#0096c7] rounded-2xl flex items-center justify-center mx-auto mb-3">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-800">কোনো নোট পাওয়া যায়নি</h3>
+        <p class="text-xs text-slate-500 mt-1">নিচের <strong>"+ নতুন নোট"</strong> বাটনে ট্যাপ করে যেকোনো তথ্য বা শুধু ছবি দিয়েই নোট সেভ করুন।</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: QUICK CHECKLIST ==================== -->
+    <section id="viewChecklist" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">ল্যাপটপ টেস্টিং চেকলিস্ট</h2>
+            <p class="text-xs text-slate-500 mt-0.5">দোকানে বসে প্রতিটি ধাপ যাচাই করে টিক দিন</p>
           </div>
-          <div class="form-group">
-            <label>প্রসেসর</label>
-            <select id="processor">
-              <option value="8350U">8350U</option>
-              <option value="8250U">8250U</option>
-              <option value="8550U">8550U</option>
-              <option value="8650U">8650U</option>
-              <option value="i5-8250U">i5-8250U</option>
-              <option value="i7-8550U">i7-8550U</option>
+          <button id="resetChecklistBtn" class="text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 active:scale-95 px-3 py-2 rounded-xl transition">
+            রিসেট
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-100 rounded-full h-2.5 mb-4 overflow-hidden">
+          <div id="checklistProgressBar" class="bg-gradient-to-r from-[#00b4d8] to-[#0077b6] h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Checklist Items -->
+        <div id="checklistContainer" class="space-y-2.5">
+          <!-- Checklist items injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Quick Tip Box -->
+      <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-sm text-sky-950">
+        <p class="font-bold flex items-center gap-1.5 mb-1 text-[#0077b6]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          গুরুত্বপূর্ণ টিপস
+        </p>
+        <p class="text-xs leading-relaxed text-slate-700">টাকা দেওয়ার আগে ক্যাশমেমোতে স্পষ্টভাবে লিখিয়ে নেবেন: <strong>১৫ দিনের রিপ্লেসমেন্ট ওয়ারেন্টি</strong> এবং <strong>ন্যূনতম ৩ ঘণ্টার ব্যাটারি ব্যাকআপ গ্যারান্টি</strong>।</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Action Button (FAB) -->
+  <button id="openModalBtn" class="fixed bottom-5 right-5 z-30 bg-gradient-to-r from-[#0096c7] to-[#0077b6] hover:from-[#0077b6] hover:to-[#005b96] active:scale-95 text-white font-bold px-5 py-3.5 rounded-2xl shadow-lg shadow-[#0077b6]/30 flex items-center gap-2 transition">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+    <span>নতুন নোট</span>
+  </button>
+
+  <!-- ==================== MODAL: ADD / EDIT NOTE (NO REQUIRED FIELDS) ==================== -->
+  <div id="shopModal" class="fixed inset-0 z-40 hidden">
+    <!-- Backdrop -->
+    <div id="modalBackdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+
+    <!-- Modal Sheet -->
+    <div class="absolute bottom-0 left-0 right-0 sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:max-w-md w-full bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 shrink-0 bg-white">
+        <div>
+          <h2 id="modalTitle" class="text-base font-bold text-slate-900">নতুন শপ নোট যোগ করুন</h2>
+          <p class="text-[11px] text-slate-500">কোনো ঘরই বাধ্যতামূলক নয়—যতটুকু খুশি লিখে সেভ করুন</p>
+        </div>
+        <button id="closeModalBtn" type="button" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <!-- Modal Form Body (Scrollable) -->
+      <form id="shopForm" class="overflow-y-auto px-5 py-4 space-y-3.5" novalidate>
+        <input type="hidden" id="shopId">
+
+        <!-- Instant Photo Upload / Camera -->
+        <div class="bg-sky-50/70 border border-dashed border-[#0096c7]/60 rounded-2xl p-3">
+          <label class="block text-xs font-bold text-[#0077b6] mb-2 flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            দোকানের সাইনবোর্ড / ভিজিটিং কার্ড / ল্যাপটপের ছবি
+          </label>
+          
+          <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden">
+          
+          <div id="photoUploadArea" class="flex items-center gap-2">
+            <button type="button" id="triggerCameraBtn" class="flex-1 bg-white hover:bg-sky-50 active:scale-[0.98] border border-sky-200 text-[#0077b6] font-semibold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              <span id="photoBtnText">ছবি তুলুন / গ্যালারি থেকে নিন</span>
+            </button>
+          </div>
+
+          <!-- Preview Container -->
+          <div id="photoPreviewWrap" class="hidden mt-2.5 relative rounded-xl overflow-hidden border border-slate-200 bg-white">
+            <img id="photoPreviewImg" src="" alt="Preview" class="w-full h-36 object-cover">
+            <button type="button" id="removePhotoBtn" class="absolute top-2 right-2 bg-rose-600/90 hover:bg-rose-700 text-white text-xs font-semibold px-2.5 py-1 rounded-lg shadow">
+              ছবি মুছুন
+            </button>
+          </div>
+          <p id="photoStatus" class="text-[11px] text-slate-500 mt-1.5 hidden"></p>
+        </div>
+
+        <!-- Combined Shop Field -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">দোকানের নাম / নম্বর / ফ্লোর</label>
+          <input type="text" id="shopInfo" placeholder="যেমন: XYZ Tech, 4th Floor, Shop 412" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm">
+        </div>
+
+        <!-- Price -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">দাম (টাকা / BDT)</label>
+          <input type="number" id="price" min="0" step="100" placeholder="যেমন: 24500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm font-bold text-[#0077b6]">
+        </div>
+
+        <!-- Model Text Input (Pre-filled, editable with quick suggestions) -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">মডেল (Model)</label>
+          <input type="text" id="model" list="modelSuggestions" value="Lenovo ThinkPad T480" placeholder="যেমন: Lenovo ThinkPad T480" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm bg-white">
+          <datalist id="modelSuggestions">
+            <option value="Lenovo ThinkPad T480">
+            <option value="Lenovo ThinkPad T490">
+            <option value="Lenovo ThinkPad T470">
+            <option value="Lenovo ThinkPad L380">
+            <option value="HP ProBook 645 G5">
+            <option value="HP EliteBook 840 G5">
+            <option value="Dell Latitude 7490">
+          </datalist>
+        </div>
+
+        <!-- Processor Dropdown -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">প্রসেসর (Processor)</label>
+          <select id="processor" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm bg-white">
+            <option value="">-- নির্বাচন করুন (ঐচ্ছিক) --</option>
+            <option value="Core i5-8250U (8th Gen)">Core i5-8250U (8th Gen)</option>
+            <option value="Core i5-8350U (8th Gen)">Core i5-8350U (8th Gen)</option>
+            <option value="Core i7-8550U (8th Gen)">Core i7-8550U (8th Gen)</option>
+            <option value="Core i7-8650U (8th Gen)">Core i7-8650U (8th Gen)</option>
+            <option value="Core i5-7200U (7th Gen)">Core i5-7200U (7th Gen)</option>
+            <option value="Core i5-7300U (7th Gen)">Core i5-7300U (7th Gen)</option>
+            <option value="AMD Ryzen 5 Pro 3500U">AMD Ryzen 5 Pro 3500U</option>
+            <option value="অন্যান্য (Other)">অন্যান্য (Other)</option>
+          </select>
+        </div>
+
+        <!-- RAM & SSD Dropdowns -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">র‍্যাম (RAM)</label>
+            <select id="ram" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm bg-white">
+              <option value="">-- ঐচ্ছিক --</option>
+              <option value="8GB DDR4">8GB DDR4</option>
+              <option value="16GB DDR4">16GB DDR4</option>
+              <option value="4GB">4GB</option>
               <option value="অন্যান্য">অন্যান্য</option>
             </select>
           </div>
-        </div>
-
-        <div class="checkbox-row">
-          <input type="checkbox" id="fhd" />
-          <label for="fhd">FHD (1920×1080) বলেছে</label>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label>ব্যাটারি (তারা বলল %)</label>
-            <input type="number" id="battery" placeholder="80" min="0" max="100" />
-          </div>
-          <div class="form-group">
-            <label>রিপ্লেস (দিন)</label>
-            <input type="number" id="replaceDays" placeholder="৭" min="0" />
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">স্টোরেজ (SSD)</label>
+            <select id="ssd" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm bg-white">
+              <option value="">-- ঐচ্ছিক --</option>
+              <option value="256GB NVMe SSD">256GB NVMe SSD</option>
+              <option value="512GB NVMe SSD">512GB NVMe SSD</option>
+              <option value="128GB SSD">128GB SSD</option>
+              <option value="1TB">1TB</option>
+            </select>
           </div>
         </div>
-
-        <div class="form-group">
-          <label>এক লাইনের নোট</label>
-          <input type="text" id="note" placeholder="বডি ভালো / হিজ ঢিলা" />
+        <!-- Display Dropdown -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ডিসপ্লে (Display)</label>
+          <select id="display" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm bg-white">
+            <option value="">-- ঐচ্ছিক --</option>
+            <option value='14" FHD IPS (1920x1080)'>14" FHD IPS (1920x1080)</option>
+            <option value='14" HD (1366x768)'>14" HD (1366x768)</option>
+            <option value='13.3" FHD IPS'>13.3" FHD IPS</option>
+            <option value='14" Touch FHD'>14" Touch FHD</option>
+          </select>
         </div>
 
-        <div class="form-actions">
-          <button type="button" class="btn btn-secondary" onclick="closeModal()">বাতিল</button>
-          <button type="submit" class="btn btn-primary">সেভ</button>
+        <!-- Condition Single-Line Selectable Chips -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">কন্ডিশন (Condition)</label>
+          <input type="hidden" id="condition" value="">
+          <div id="conditionChips" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <button type="button" data-value="একদম ফ্রেশ" class="condition-chip flex-1 whitespace-nowrap px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 transition">একদম ফ্রেশ</button>
+            <button type="button" data-value="ভালো" class="condition-chip flex-1 whitespace-nowrap px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 transition">ভালো</button>
+            <button type="button" data-value="হালকা দাগ" class="condition-chip flex-1 whitespace-nowrap px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 transition">হালকা দাগ</button>
+            <button type="button" data-value="অ্যাভারেজ" class="condition-chip flex-1 whitespace-nowrap px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 transition">অ্যাভারেজ</button>
+          </div>
+        </div>
+
+        <!-- Battery Dropdown -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ব্যাটারি হেল্থ / ব্যাকআপ (Battery)</label>
+          <select id="battery" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm bg-white">
+            <option value="">-- ঐচ্ছিক --</option>
+            <option value="৪+ ঘণ্টা (খুব ভালো)">৪+ ঘণ্টা (খুব ভালো)</option>
+            <option value="৩-৪ ঘণ্টা (ভালো)">৩-৪ ঘণ্টা (ভালো)</option>
+        <!-- Battery Free-Text Input -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ব্যাটারি হেল্থ / ব্যাকআপ (Battery)</label>
+          <input type="text" id="battery" placeholder="যেমন: 85% / ৩.৫ ঘণ্টা (ডাবল ব্যাটারি)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm bg-white">
+        </div>
+
+        <!-- Single Free-Text Warranty Field -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ওয়ারেন্টি</label>
+          <input type="text" id="warranty" placeholder="যেমন: ১৫ দিন রিপ্লেসমেন্ট, ১ বছর সার্ভিস" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm bg-white">
+        </div>
+
+        <!-- Extra Notes -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">অতিরিক্ত নোট / দরদাম / ফোন নম্বর</label>
+          <textarea id="notes" rows="2" placeholder="যেমন: 017xxxxxxxx, ফাইনাল ২৪,০০০ বলসে, অরিজিনাল চার্জার ও ব্যাগ ফ্রি..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0096c7] focus:border-[#0096c7] outline-none text-sm resize-none"></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-1 pb-2">
+          <button type="submit" class="w-full bg-gradient-to-r from-[#0096c7] to-[#0077b6] hover:from-[#0077b6] hover:to-[#005b96] active:scale-[0.98] text-white font-bold py-3.5 rounded-2xl shadow-md transition text-sm">
+            নোট সেভ করুন
+          </button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- ==================== LIGHTBOX MODAL (FULL-SCREEN PHOTO VIEW) ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <button id="closeLightboxBtn" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="Full Photo" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain">
+  </div>
+
   <script>
-    const CHECKLIST_ITEMS = [
-      "নিচে টাইপ 20L5 বা 20L6",
-      "msinfo32-তে একই মডেল",
-      "Task Manager-এ i5/i7 ৮ম জেন",
-      "SSD, HDD না",
-      "রেজোলিউশন 1920×1080",
-      "কীবোর্ড, টাচপ্যাড, হিজ ঠিক",
-      "চার্জ হচ্ছে, ওয়াইফাই চলছে"
+    // ==================== STATE & STORAGE KEYS ====================
+    const STORAGE_KEY_SHOPS = 'is_shop_note_items_v2';
+    const STORAGE_KEY_CHECKS = 'is_shop_note_checks_v2';
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'c1', text: '`dxdiag` দিয়ে প্রসেসর (i5 8th Gen) ও RAM যাচাই' },
+      { id: 'c2', text: '`powercfg /batteryreport` দিয়ে ২টি ব্যাটারির হেল্থ ও সাইকেল চেক' },
+      { id: 'c3', text: '`keyboardtester.com` দিয়ে সব কি ও ব্যাকলিট টেস্ট' },
+      { id: 'c4', text: 'ডিসপ্লে ডেড পিক্সেল ও কাত করে IPS কালার যাচাই' },
+      { id: 'c5', text: 'USB পোর্ট, HDMI ও USB-C চার্জিং টেস্ট' },
+      { id: 'c6', text: 'হিঞ্জ (কব্জা) ও বডির অবস্থা (দাগ/ভাঙা আছে কি না)' },
+      { id: 'c7', text: 'ওয়েবক্যাম, স্পিকার (ফুল ভলিউম) ও মাইক্রোফোন টেস্ট' },
+      { id: 'c8', text: 'BIOS সিরিয়াল ম্যাচ এবং মেমোতে ওয়ারেন্টি লিখিয়ে নেওয়া' }
     ];
 
-    let shops = JSON.parse(localStorage.getItem("isShopNote") || "[]");
+    let shops = JSON.parse(localStorage.getItem(STORAGE_KEY_SHOPS)) || [];
+    let checks = JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKS)) || {};
+    let currentPhotoData = '';
 
-    function saveToStorage() {
-      localStorage.setItem("isShopNote", JSON.stringify(shops));
+    // ==================== DOM ELEMENTS ====================
+    const tabShops = document.getElementById('tabShops');
+    const tabChecklist = document.getElementById('tabChecklist');
+    const viewShops = document.getElementById('viewShops');
+    const viewChecklist = document.getElementById('viewChecklist');
+    const shopCount = document.getElementById('shopCount');
+    const checkProgress = document.getElementById('checkProgress');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const shopListContainer = document.getElementById('shopListContainer');
+    const emptyState = document.getElementById('emptyState');
+    const checklistContainer = document.getElementById('checklistContainer');
+    const checklistProgressBar = document.getElementById('checklistProgressBar');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const shopModal = document.getElementById('shopModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const shopForm = document.getElementById('shopForm');
+    const modalTitle = document.getElementById('modalTitle');
+    const copySummaryBtn = document.getElementById('copySummaryBtn');
+    const resetChecklistBtn = document.getElementById('resetChecklistBtn');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+
+    // Photo Elements
+    const photoInput = document.getElementById('photoInput');
+    const triggerCameraBtn = document.getElementById('triggerCameraBtn');
+    const photoPreviewWrap = document.getElementById('photoPreviewWrap');
+    const photoPreviewImg = document.getElementById('photoPreviewImg');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+    const photoBtnText = document.getElementById('photoBtnText');
+    const photoStatus = document.getElementById('photoStatus');
+
+    // Lightbox Elements
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+    // ==================== TOAST NOTIFICATION ====================
+    let toastTimeout;
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
     }
 
-    function getPriceBadge(price) {
-      if (price <= 25000) return { class: "badge-low", text: "কম দাম" };
-      if (price <= 30000) return { class: "badge-mid", text: "মধ্যম" };
-      return { class: "badge-high", text: "বেশি দাম" };
+    // ==================== TABS SWITCHING ====================
+    function switchTab(tab) {
+      if (tab === 'shops') {
+        viewShops.classList.remove('hidden');
+        viewChecklist.classList.add('hidden');
+        openModalBtn.classList.remove('hidden');
+        tabShops.className = 'tab-btn py-2 px-3 rounded-xl text-sm font-semibold transition-all bg-white text-[#0077b6] shadow-sm flex items-center justify-center gap-1.5';
+        tabChecklist.className = 'tab-btn py-2 px-3 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5';
+      } else {
+        viewShops.classList.add('hidden');
+        viewChecklist.classList.remove('hidden');
+        openModalBtn.classList.add('hidden');
+        tabChecklist.className = 'tab-btn py-2 px-3 rounded-xl text-sm font-semibold transition-all bg-white text-[#0077b6] shadow-sm flex items-center justify-center gap-1.5';
+        tabShops.className = 'tab-btn py-2 px-3 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5';
+      }
+    }
+
+    tabShops.addEventListener('click', () => switchTab('shops'));
+    tabChecklist.addEventListener('click', () => switchTab('checklist'));
+
+    // ==================== PHOTO UPLOAD & CLIENT-SIDE COMPRESSION ====================
+    triggerCameraBtn.addEventListener('click', () => photoInput.click());
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      photoStatus.textContent = 'ছবি কম্প্রেস করা হচ্ছে...';
+      photoStatus.classList.remove('hidden');
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          // Compress via HTML5 Canvas (max width 800px, JPEG quality 0.6)
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 800;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_WIDTH) {
+            height = Math.round((height * MAX_WIDTH) / width);
+            width = MAX_WIDTH;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          currentPhotoData = canvas.toDataURL('image/jpeg', 0.6);
+          photoPreviewImg.src = currentPhotoData;
+          photoPreviewWrap.classList.remove('hidden');
+          photoBtnText.textContent = 'অন্য ছবি দিন';
+          photoStatus.classList.add('hidden');
+        };
+        img.onerror = function() {
+          photoStatus.textContent = 'ছবি লোড করা যায়নি, আবার চেষ্টা করুন।';
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removePhotoBtn.addEventListener('click', () => {
+      currentPhotoData = '';
+      photoInput.value = '';
+      photoPreviewImg.src = '';
+      photoPreviewWrap.classList.add('hidden');
+      photoBtnText.textContent = 'ছবি তুলুন / গ্যালারি থেকে নিন';
+      photoStatus.classList.add('hidden');
+    });
+
+    // ==================== LIGHTBOX CONTROLS ====================
+    window.openLightbox = function(id) {
+      const shop = shops.find(s => s.id === id);
+      if (shop && shop.photo) {
+        lightboxImg.src = shop.photo;
+        lightboxModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+    };
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxImg.src = '';
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // ==================== CONDITION CHIPS LOGIC ====================
+    const conditionInput = document.getElementById('condition');
+    const conditionChips = document.querySelectorAll('.condition-chip');
+
+    function setConditionChip(val) {
+      conditionInput.value = val || '';
+      conditionChips.forEach(chip => {
+        const isActive = chip.dataset.value === conditionInput.value;
+        chip.className = isActive
+          ? 'condition-chip flex-1 whitespace-nowrap px-2.5 py-2 rounded-xl text-xs font-bold border border-[#0077b6] bg-[#0077b6] text-white shadow-sm transition'
+          : 'condition-chip flex-1 whitespace-nowrap px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition';
+      });
+    }
+
+    conditionChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        // Toggle off if tapping the already active chip
+        const nextVal = conditionInput.value === chip.dataset.value ? '' : chip.dataset.value;
+        setConditionChip(nextVal);
+      });
+    });
+
+    // ==================== MODAL CONTROLS ====================
+    window.openModal = function(editId = null) {
+      shopForm.reset();
+      document.getElementById('shopId').value = '';
+      currentPhotoData = '';
+      photoInput.value = '';
+      photoPreviewImg.src = '';
+      photoPreviewWrap.classList.add('hidden');
+      photoBtnText.textContent = 'ছবি তুলুন / গ্যালারি থেকে নিন';
+      photoStatus.classList.add('hidden');
+      setConditionChip('');
+
+      if (editId) {
+        const shop = shops.find(s => s.id === editId);
+        if (shop) {
+          modalTitle.textContent = 'নোট এডিট করুন';
+          document.getElementById('shopId').value = shop.id;
+          document.getElementById('shopInfo').value = shop.shopInfo || '';
+          document.getElementById('price').value = shop.price !== null && shop.price !== '' ? shop.price : '';
+          document.getElementById('model').value = shop.model !== undefined ? shop.model : 'Lenovo ThinkPad T480';
+          document.getElementById('processor').value = shop.processor || '';
+          document.getElementById('ram').value = shop.ram || '';
+          document.getElementById('ssd').value = shop.ssd || '';
+          document.getElementById('display').value = shop.display || '';
+          setConditionChip(shop.condition || '');
+          document.getElementById('battery').value = shop.battery || '';
+          const legacyWarranty = [shop.repWarranty ? `রিপ্লেস: ${shop.repWarranty}` : '', shop.svcWarranty ? `সার্ভিস: ${shop.svcWarranty}` : ''].filter(Boolean).join(', ');
+          document.getElementById('warranty').value = shop.warranty !== undefined ? shop.warranty : legacyWarranty;
+          document.getElementById('notes').value = shop.notes || '';
+          if (shop.photo) {
+            currentPhotoData = shop.photo;
+            photoPreviewImg.src = shop.photo;
+            photoPreviewWrap.classList.remove('hidden');
+            photoBtnText.textContent = 'অন্য ছবি দিন';
+          }
+        }
+      } else {
+        modalTitle.textContent = 'নতুন শপ নোট যোগ করুন';
+        document.getElementById('model').value = 'Lenovo ThinkPad T480';
+      }
+
+      shopModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    };
+
+    function closeModal() {
+      shopModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    openModalBtn.addEventListener('click', () => openModal());
+    closeModalBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', closeModal);
+
+    // ==================== SAVE NOTE (NO REQUIRED FIELDS) ====================
+    shopForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('shopId').value;
+      const rawPrice = document.getElementById('price').value.trim();
+
+      const entry = {
+        id: id || Date.now().toString(),
+        shopInfo: document.getElementById('shopInfo').value.trim(),
+        price: rawPrice !== '' ? Number(rawPrice) : null,
+        model: document.getElementById('model').value.trim(),
+        processor: document.getElementById('processor').value,
+        ram: document.getElementById('ram').value,
+        ssd: document.getElementById('ssd').value,
+        display: document.getElementById('display').value,
+        condition: document.getElementById('condition').value,
+        battery: document.getElementById('battery').value,
+        warranty: document.getElementById('warranty').value.trim(),
+        notes: document.getElementById('notes').value.trim(),
+        photo: currentPhotoData || '',
+        shortlisted: id ? (shops.find(s => s.id === id)?.shortlisted || false) : false,
+        createdAt: id ? (shops.find(s => s.id === id)?.createdAt || Date.now()) : Date.now()
+      };
+
+      if (id) {
+        const index = shops.findIndex(s => s.id === id);
+        if (index !== -1) shops[index] = entry;
+      } else {
+        shops.unshift(entry);
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY_SHOPS, JSON.stringify(shops));
+        showToast(id ? 'নোট আপডেট হয়েছে ✓' : 'নোট সেভ হয়েছে ✓');
+        closeModal();
+        renderShops();
+      } catch (err) {
+        showToast('স্টোরেজ ফুল! ছবির সংখ্যা কমান বা পুরনো নোট মুছুন।');
+      }
+    });
+
+    // ==================== SEARCH & SORT ====================
+    searchInput.addEventListener('input', renderShops);
+    sortSelect.addEventListener('change', renderShops);
+
+    // ==================== RENDER CARDS (ALL INFO AT A GLANCE) ====================
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[tag] || tag));
+    }
+
+    function formatBDT(num) {
+      return '৳' + num.toLocaleString('en-IN');
     }
 
     function renderShops() {
-      const list = document.getElementById("shopList");
+      shopCount.textContent = shops.length;
+      const query = searchInput.value.trim().toLowerCase();
+      const sortMode = sortSelect.value;
 
-      if (shops.length === 0) {
-        list.innerHTML = `
-          <div class="empty">
-            <p>এখনো কোনো দোকান নেই।<br>প্রথম দোকান ঢুকে নাম আর দাম লিখে বেরিয়ো।</p>
-          </div>`;
+      let filtered = shops.filter(s => {
+        if (!query) return true;
+        const haystack = [
+          s.shopInfo, s.model, s.processor, s.ram, s.ssd, s.display,
+          s.battery, s.warranty, s.repWarranty, s.svcWarranty, s.condition, s.notes
+        ].join(' ').toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (sortMode === 'shortlisted') {
+        filtered = filtered.filter(s => s.shortlisted);
+      } else if (sortMode === 'price_asc') {
+        filtered.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+      } else if (sortMode === 'price_desc') {
+        filtered.sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
+      } else {
+        filtered.sort((a, b) => b.createdAt - a.createdAt);
+      }
+
+      if (filtered.length === 0) {
+        shopListContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
         return;
       }
 
-      // Sort by price ascending
-      const sorted = [...shops].sort((a, b) => a.price - b.price);
+      emptyState.classList.add('hidden');
+      shopListContainer.innerHTML = filtered.map(shop => {
+        const displayTitle = shop.shopInfo ? escapeHTML(shop.shopInfo) : '<span class="text-slate-400 font-medium">নামবিহীন দোকান</span>';
+        const priceDisplay = shop.price !== null && shop.price !== ''
+          ? `<span class="text-lg font-extrabold text-[#0077b6]">${formatBDT(shop.price)}</span>`
+          : `<span class="text-xs font-medium text-slate-400">দাম লেখা নেই</span>`;
 
-      list.innerHTML = sorted.map((shop, idx) => {
-        const badge = getPriceBadge(shop.price);
-        const checkedCount = (shop.checklist || []).filter(Boolean).length;
-        const total = CHECKLIST_ITEMS.length;
+        const legacyWarranty = [
+          shop.repWarranty ? `রিপ্লেস: ${shop.repWarranty}` : '',
+          shop.svcWarranty ? `সার্ভিস: ${shop.svcWarranty}` : ''
+        ].filter(Boolean).join(', ');
+        const warrantyText = shop.warranty || legacyWarranty;
 
         return `
-          <div class="shop-card" id="shop-${shop.id}">
-            <div class="shop-header" onclick="toggleShop('${shop.id}')">
-              <div class="shop-info">
-                <h3>${idx + 1}. ${escapeHtml(shop.name)}</h3>
-                <div class="shop-meta">
-                  <span class="price">${shop.price.toLocaleString("bn-BD")} টাকা</span>
-                  <span>${shop.processor}</span>
-                  ${shop.fhd ? "<span>FHD</span>" : ""}
-                  ${shop.battery ? `<span>ব্যাটারি ${shop.battery}%</span>` : ""}
+          <article class="bg-white rounded-3xl p-3.5 shadow-sm border ${shop.shortlisted ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200/90'} transition">
+            <!-- Header Row: Thumbnail + Shop Info + Price -->
+            <div class="flex items-start gap-3">
+              ${shop.photo ? `
+                <button type="button" onclick="openLightbox('${shop.id}')" class="w-16 h-16 rounded-2xl overflow-hidden border border-slate-200 shrink-0 relative group focus:outline-none focus:ring-2 focus:ring-[#0096c7]">
+                  <img src="${shop.photo}" alt="Shop Photo" class="w-full h-full object-cover">
+                  <span class="absolute bottom-0 inset-x-0 bg-slate-900/50 text-[9px] text-white text-center py-0.5 font-medium">বড় দেখুন</span>
+                </button>
+              ` : ''}
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-sm font-bold text-slate-900 leading-snug break-words">${displayTitle}</h3>
+                  <div class="text-right shrink-0">${priceDisplay}</div>
                 </div>
-              </div>
-              <div class="shop-actions">
-                <span class="badge ${badge.class}">${badge.text}</span>
-                <button class="icon-btn" onclick="event.stopPropagation(); editShop('${shop.id}')" title="এডিট">✎</button>
-                <button class="icon-btn delete" onclick="event.stopPropagation(); deleteShop('${shop.id}')" title="মুছুন">✕</button>
+                ${shop.model ? `<p class="text-xs font-semibold text-[#0096c7] mt-1">${escapeHTML(shop.model)}</p>` : ''}
+                ${shop.processor ? `<p class="text-[11px] font-semibold text-slate-600 mt-0.5">${escapeHTML(shop.processor)}</p>` : ''}
               </div>
             </div>
-            <div class="shop-details">
-              ${shop.note ? `<div class="note-text">${escapeHtml(shop.note)}</div>` : ""}
-              ${shop.replaceDays ? `<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:10px">রিপ্লেস: ${shop.replaceDays} দিন</p>` : ""}
-              
-              <div class="checklist-title">
-                <span>ফিরে গিয়ে চেক (${checkedCount}/${total})</span>
-              </div>
-              <div class="checklist">
-                ${CHECKLIST_ITEMS.map((item, i) => `
-                  <label class="check-item ${(shop.checklist || [])[i] ? "checked" : ""}">
-                    <input type="checkbox" 
-                      ${(shop.checklist || [])[i] ? "checked" : ""} 
-                      onchange="toggleCheck('${shop.id}', ${i}, this.checked)" />
-                    ${item}
-                  </label>
-                `).join("")}
-              </div>
 
-              <div class="battery-report">
-                <label>রিপোর্টের আসল ব্যাটারি</label>
-                <input type="text" 
-                  placeholder="যেমন: ভেতর ৭৪%, বাইরে ৮১%" 
-                  value="${escapeHtml(shop.batteryReport || "")}"
-                  onchange="updateBatteryReport('${shop.id}', this.value)" />
+            <!-- Spec Badges (All visible at a glance) -->
+            ${(shop.ram || shop.ssd || shop.display || shop.condition) ? `
+              <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                ${shop.ram ? `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-[#0077b6] border border-sky-100">${escapeHTML(shop.ram)}</span>` : ''}
+                ${shop.ssd ? `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-[#0077b6] border border-sky-100">${escapeHTML(shop.ssd)}</span>` : ''}
+                ${shop.display ? `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200/70">${escapeHTML(shop.display)}</span>` : ''}
+                ${shop.condition ? `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70">${escapeHTML(shop.condition)}</span>` : ''}
               </div>
+            ` : ''}
 
-              <button class="btn btn-secondary" style="margin-top:14px;width:100%" 
-                onclick="deleteShop('${shop.id}')">
-                এই নোট মুছে ফেলো
+            <!-- Detailed Info Rows -->
+            <div class="mt-2.5 space-y-1 text-xs text-slate-600">
+              ${shop.battery ? `<p><span class="font-semibold text-slate-800">ব্যাটারি:</span> ${escapeHTML(shop.battery)}</p>` : ''}
+              ${warrantyText ? `<p><span class="font-semibold text-slate-800">ওয়ারেন্টি:</span> ${escapeHTML(warrantyText)}</p>` : ''}
+              ${shop.notes ? `<p class="bg-[#f4f7fb] p-2.5 rounded-xl border border-slate-200/60 text-slate-700 mt-2 whitespace-pre-wrap">${escapeHTML(shop.notes)}</p>` : ''}
+            </div>
+
+            <!-- Actions Row -->
+            <div class="flex items-center justify-between border-t border-slate-100 mt-3 pt-2.5">
+              <button type="button" onclick="toggleShortlist('${shop.id}')" class="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl transition ${shop.shortlisted ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                <span class="text-sm leading-none">${shop.shortlisted ? '★' : '☆'}</span>
+                <span>${shop.shortlisted ? 'শর্টলিস্টেড' : 'শর্টলিস্ট'}</span>
               </button>
+
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openModal('${shop.id}')" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-sky-50 text-[#0077b6] hover:bg-sky-100 transition">
+                  এডিট
+                </button>
+                <button type="button" onclick="deleteShop('${shop.id}')" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 transition">
+                  মুছুন
+                </button>
+              </div>
             </div>
-          </div>
+          </article>
         `;
-      }).join("");
+      }).join('');
     }
 
-    function escapeHtml(text) {
-      if (!text) return "";
-      const div = document.createElement("div");
-      div.textContent = text;
-      return div.innerHTML;
-    }
-
-    function toggleShop(id) {
-      const card = document.getElementById(`shop-${id}`);
-      card.classList.toggle("open");
-    }
-
-    function toggleCheck(id, index, checked) {
+    window.toggleShortlist = function(id) {
       const shop = shops.find(s => s.id === id);
-      if (!shop) return;
-      if (!shop.checklist) shop.checklist = Array(CHECKLIST_ITEMS.length).fill(false);
-      shop.checklist[index] = checked;
-      saveToStorage();
-      renderShops();
-      // Keep open
-      setTimeout(() => {
-        const card = document.getElementById(`shop-${id}`);
-        if (card) card.classList.add("open");
-      }, 10);
-    }
-
-    function updateBatteryReport(id, value) {
-      const shop = shops.find(s => s.id === id);
-      if (!shop) return;
-      shop.batteryReport = value;
-      saveToStorage();
-    }
-
-    function openModal(editId = null) {
-      document.getElementById("modal").classList.add("show");
-      document.getElementById("shopForm").reset();
-      document.getElementById("editId").value = "";
-      document.getElementById("modalTitle").textContent = "নতুন দোকান";
-      document.getElementById("fhd").checked = false;
-
-      if (editId) {
-        const shop = shops.find(s => s.id === editId);
-        if (shop) {
-          document.getElementById("editId").value = shop.id;
-          document.getElementById("modalTitle").textContent = "দোকান এডিট";
-          document.getElementById("shopName").value = shop.name;
-          document.getElementById("price").value = shop.price;
-          document.getElementById("processor").value = shop.processor;
-          document.getElementById("fhd").checked = shop.fhd;
-          document.getElementById("battery").value = shop.battery || "";
-          document.getElementById("replaceDays").value = shop.replaceDays || "";
-          document.getElementById("note").value = shop.note || "";
-        }
+      if (shop) {
+        shop.shortlisted = !shop.shortlisted;
+        localStorage.setItem(STORAGE_KEY_SHOPS, JSON.stringify(shops));
+        renderShops();
+        showToast(shop.shortlisted ? 'শর্টলিস্টে যুক্ত হয়েছে ★' : 'শর্টলিস্ট থেকে সরানো হয়েছে');
       }
-    }
+    };
 
-    function closeModal() {
-      document.getElementById("modal").classList.remove("show");
-    }
-
-    function saveShop(e) {
-      e.preventDefault();
-      const editId = document.getElementById("editId").value;
-      const data = {
-        name: document.getElementById("shopName").value.trim(),
-        price: parseInt(document.getElementById("price").value),
-        processor: document.getElementById("processor").value,
-        fhd: document.getElementById("fhd").checked,
-        battery: document.getElementById("battery").value ? parseInt(document.getElementById("battery").value) : null,
-        replaceDays: document.getElementById("replaceDays").value ? parseInt(document.getElementById("replaceDays").value) : null,
-        note: document.getElementById("note").value.trim()
-      };
-
-      if (editId) {
-        const shop = shops.find(s => s.id === editId);
-        if (shop) {
-          Object.assign(shop, data);
-        }
-      } else {
-        shops.push({
-          id: Date.now().toString(),
-          ...data,
-          checklist: Array(CHECKLIST_ITEMS.length).fill(false),
-          batteryReport: ""
-        });
-      }
-
-      saveToStorage();
-      closeModal();
-      renderShops();
-    }
-
-    function editShop(id) {
-      openModal(id);
-    }
-
-    function deleteShop(id) {
-      if (!confirm("এই দোকানের নোট মুছে ফেলবেন?")) return;
+    window.deleteShop = function(id) {
       shops = shops.filter(s => s.id !== id);
-      saveToStorage();
+      localStorage.setItem(STORAGE_KEY_SHOPS, JSON.stringify(shops));
       renderShops();
+      showToast('নোট মুছে ফেলা হয়েছে');
+    };
+
+    // ==================== CHECKLIST LOGIC ====================
+    function renderChecklist() {
+      let doneCount = 0;
+      checklistContainer.innerHTML = DEFAULT_CHECKLIST.map(item => {
+        const isChecked = !!checks[item.id];
+        if (isChecked) doneCount++;
+        const formattedText = item.text.replace(/`([^`]+)`/g, '<code class="bg-sky-50 text-[#0077b6] font-semibold px-1.5 py-0.5 rounded text-[12px] border border-sky-100">$1</code>');
+
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition select-none ${isChecked ? 'bg-sky-50/70 border-sky-200' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+            <input type="checkbox" data-id="${item.id}" ${isChecked ? 'checked' : ''} class="check-item mt-0.5 w-5 h-5 rounded-md accent-[#0077b6] border-slate-300 shrink-0">
+            <span class="text-sm leading-snug ${isChecked ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${formattedText}</span>
+          </label>
+        `;
+      }).join('');
+
+      const total = DEFAULT_CHECKLIST.length;
+      checkProgress.textContent = `${doneCount}/${total}`;
+      checklistProgressBar.style.width = `${(doneCount / total) * 100}%`;
+
+      document.querySelectorAll('.check-item').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          checks[e.target.dataset.id] = e.target.checked;
+          localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(checks));
+          renderChecklist();
+        });
+      });
     }
 
-    // Close modal on overlay click
-    document.getElementById("modal").addEventListener("click", function(e) {
-      if (e.target === this) closeModal();
+    resetChecklistBtn.addEventListener('click', () => {
+      checks = {};
+      localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(checks));
+      renderChecklist();
+      showToast('চেকলিস্ট রিসেট হয়েছে');
     });
 
-    // Initial render
+    // ==================== COPY ALL NOTES ====================
+    copySummaryBtn.addEventListener('click', () => {
+      if (shops.length === 0) {
+        showToast('কপি করার মতো কোনো নোট নেই!');
+        return;
+      }
+
+      let summary = '📋 IS SHOP NOTE (মাল্টিপ্ল্যান সার্ভে)\n';
+      summary += '========================\n\n';
+      shops.forEach((s, i) => {
+        summary += `${i + 1}. ${s.shopInfo || 'নামবিহীন দোকান'} ${s.shortlisted ? '★' : ''}\n`;
+        if (s.price !== null && s.price !== '') summary += `   দাম: ${formatBDT(s.price)}\n`;
+        if (s.model) summary += `   মডেল: ${s.model}\n`;
+        if (s.processor) summary += `   প্রসেসর: ${s.processor}\n`;
+        const specs = [s.ram, s.ssd, s.display].filter(Boolean).join(' | ');
+        if (specs) summary += `   কনফিগ: ${specs}\n`;
+        if (s.condition) summary += `   কন্ডিশন: ${s.condition}\n`;
+        if (s.battery) summary += `   ব্যাটারি: ${s.battery}\n`;
+        const legacyWarr = [s.repWarranty ? `রিপ্লেস ${s.repWarranty}` : '', s.svcWarranty ? `সার্ভিস ${s.svcWarranty}` : ''].filter(Boolean).join(', ');
+        const warrText = s.warranty || legacyWarr;
+        if (warrText) summary += `   ওয়ারেন্টি: ${warrText}\n`;
+        if (s.notes) summary += `   নোট: ${s.notes}\n`;
+        summary += '\n';
+      });
+
+      const textarea = document.createElement('textarea');
+      textarea.value = summary;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('সব নোট কপি হয়েছে! 📋');
+      } catch (err) {
+        showToast('কপি করতে সমস্যা হয়েছে');
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // ==================== INITIALIZE ====================
     renderShops();
+    renderChecklist();
   </script>
 </body>
 </html>
