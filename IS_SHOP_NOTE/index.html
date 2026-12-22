@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f8fafc" />
+  <title>IS SHOP NOTE · ThinkPad T480</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <style>
+    :root {
+      --primary: #0077c8;
+      --primary-dark: #005fa3;
+      --primary-light: #e8f4fc;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #059669;
+      --warning: #d97706;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      padding-bottom: 40px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .header-text p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Intro card */
+    .intro {
+      background: var(--primary-light);
+      border: 1px solid #cce4f5;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: #0c4a6e;
+    }
+
+    /* Tips box */
+    .tips {
+      background: #0f172a;
+      color: #f1f5f9;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .tips strong {
+      color: #38bdf8;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    /* Add button */
+    .btn-add {
+      display: block;
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: background 0.2s;
+    }
+
+    .btn-add:hover,
+    .btn-add:active {
+      background: var(--accent-hover);
+    }
+
+    /* Shop list */
+    .shop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shop-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s;
+    }
+
+    .shop-card:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .shop-header {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      cursor: pointer;
+      gap: 10px;
+    }
+
+    .shop-info h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .shop-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .shop-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .badge-low {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-mid {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-high {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .shop-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .icon-btn.delete:hover {
+      background: #fee2e2;
+      color: var(--accent);
+    }
+
+    /* Expanded details */
+    .shop-details {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 14px 16px 16px;
+      background: #fafbfc;
+    }
+
+    .shop-card.open .shop-details {
+      display: block;
+    }
+
+    .note-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .checklist-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .check-item.checked {
+      color: var(--success);
+      text-decoration: line-through;
+      opacity: 0.8;
+    }
+
+    .battery-report {
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    .battery-report label {
+      display: block;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .battery-report input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: white;
+    }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 2px dashed var(--border);
+    }
+
+    .empty p {
+      font-size: 0.95rem;
+    }
+
+    /* Modal / Form */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px 20px 0 0;
+      max-height: 92dvh;
+      overflow-y: auto;
+      padding: 20px 18px 30px;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: var(--bg);
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: white;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 119, 200, 0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 24px 16px 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Utility */
+    .price {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    @media (min-width: 500px) {
+      .modal {
+        border-radius: 16px;
+        margin-bottom: 20px;
+        max-height: 85vh;
+      }
+      .modal-overlay {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <img src="logo.png" alt="IS Logo" class="logo" />
+    <div class="header-text">
+      <h1>IS SHOP NOTE</h1>
+      <p>মাল্টিপ্ল্যান · ThinkPad T480</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Intro -->
+    <div class="intro">
+      আগে শুধু <strong>দাম</strong> লিখে বেরিয়ো। সেরা এক-দুইটাতে ফিরে <strong>চেকলিস্ট</strong> ভরো। ফোনেই সেভ থাকবে।
+    </div>
+
+    <!-- Tips -->
+    <div class="tips">
+      <strong>মনে রাখো</strong>
+      T480s না। টাইপ <b>20L5</b> বা <b>20L6</b>। পাঁচ দোকানে শুধু দাম। তারপর সস্তা FHD পিসে ফিরে পুরো চেক। ব্যাটারি: <code>powercfg /batteryreport</code> — Full Charge + Design Capacity দেখো।
+    </div>
+
+    <!-- Add button -->
+    <button class="btn-add" onclick="openModal()">+ নতুন দোকান</button>
+
+    <!-- Shop list -->
+    <div id="shopList" class="shop-list"></div>
+
+    <div class="footer">
+      IS SHOP NOTE · ডেটা আপনার ফোনেই সেভ হয়
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">নতুন দোকান</h2>
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+
+      <form id="shopForm" onsubmit="saveShop(event)">
+        <input type="hidden" id="editId" />
+
+        <div class="form-group">
+          <label>দোকানের নাম বা নম্বর</label>
+          <input type="text" id="shopName" placeholder="যেমন: ৩তলা, দোকান ১২" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>দাম (টাকা)</label>
+            <input type="number" id="price" placeholder="24500" required min="1000" />
+          </div>
+          <div class="form-group">
+            <label>প্রসেসর</label>
+            <select id="processor">
+              <option value="8350U">8350U</option>
+              <option value="8250U">8250U</option>
+              <option value="8550U">8550U</option>
+              <option value="8650U">8650U</option>
+              <option value="i5-8250U">i5-8250U</option>
+              <option value="i7-8550U">i7-8550U</option>
+              <option value="অন্যান্য">অন্যান্য</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="fhd" />
+          <label for="fhd">FHD (1920×1080) বলেছে</label>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>ব্যাটারি (তারা বলল %)</label>
+            <input type="number" id="battery" placeholder="80" min="0" max="100" />
+          </div>
+          <div class="form-group">
+            <label>রিপ্লেস (দিন)</label>
+            <input type="number" id="replaceDays" placeholder="৭" min="0" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>এক লাইনের নোট</label>
+          <input type="text" id="note" placeholder="বডি ভালো / হিজ ঢিলা" />
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সেভ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CHECKLIST_ITEMS = [
+      "নিচে টাইপ 20L5 বা 20L6",
+      "msinfo32-তে একই মডেল",
+      "Task Manager-এ i5/i7 ৮ম জেন",
+      "SSD, HDD না",
+      "রেজোলিউশন 1920×1080",
+      "কীবোর্ড, টাচপ্যাড, হিজ ঠিক",
+      "চার্জ হচ্ছে, ওয়াইফাই চলছে"
+    ];
+
+    let shops = JSON.parse(localStorage.getItem("isShopNote") || "[]");
+
+    function saveToStorage() {
+      localStorage.setItem("isShopNote", JSON.stringify(shops));
+    }
+
+    function getPriceBadge(price) {
+      if (price <= 25000) return { class: "badge-low", text: "কম দাম" };
+      if (price <= 30000) return { class: "badge-mid", text: "মধ্যম" };
+      return { class: "badge-high", text: "বেশি দাম" };
+    }
+
+    function renderShops() {
+      const list = document.getElementById("shopList");
+
+      if (shops.length === 0) {
+        list.innerHTML = `
+          <div class="empty">
+            <p>এখনো কোনো দোকান নেই।<br>প্রথম দোকান ঢুকে নাম আর দাম লিখে বেরিয়ো।</p>
+          </div>`;
+        return;
+      }
+
+      // Sort by price ascending
+      const sorted = [...shops].sort((a, b) => a.price - b.price);
+
+      list.innerHTML = sorted.map((shop, idx) => {
+        const badge = getPriceBadge(shop.price);
+        const checkedCount = (shop.checklist || []).filter(Boolean).length;
+        const total = CHECKLIST_ITEMS.length;
+
+        return `
+          <div class="shop-card" id="shop-${shop.id}">
+            <div class="shop-header" onclick="toggleShop('${shop.id}')">
+              <div class="shop-info">
+                <h3>${idx + 1}. ${escapeHtml(shop.name)}</h3>
+                <div class="shop-meta">
+                  <span class="price">${shop.price.toLocaleString("bn-BD")} টাকা</span>
+                  <span>${shop.processor}</span>
+                  ${shop.fhd ? "<span>FHD</span>" : ""}
+                  ${shop.battery ? `<span>ব্যাটারি ${shop.battery}%</span>` : ""}
+                </div>
+              </div>
+              <div class="shop-actions">
+                <span class="badge ${badge.class}">${badge.text}</span>
+                <button class="icon-btn" onclick="event.stopPropagation(); editShop('${shop.id}')" title="এডিট">✎</button>
+                <button class="icon-btn delete" onclick="event.stopPropagation(); deleteShop('${shop.id}')" title="মুছুন">✕</button>
+              </div>
+            </div>
+            <div class="shop-details">
+              ${shop.note ? `<div class="note-text">${escapeHtml(shop.note)}</div>` : ""}
+              ${shop.replaceDays ? `<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:10px">রিপ্লেস: ${shop.replaceDays} দিন</p>` : ""}
+              
+              <div class="checklist-title">
+                <span>ফিরে গিয়ে চেক (${checkedCount}/${total})</span>
+              </div>
+              <div class="checklist">
+                ${CHECKLIST_ITEMS.map((item, i) => `
+                  <label class="check-item ${(shop.checklist || [])[i] ? "checked" : ""}">
+                    <input type="checkbox" 
+                      ${(shop.checklist || [])[i] ? "checked" : ""} 
+                      onchange="toggleCheck('${shop.id}', ${i}, this.checked)" />
+                    ${item}
+                  </label>
+                `).join("")}
+              </div>
+
+              <div class="battery-report">
+                <label>রিপোর্টের আসল ব্যাটারি</label>
+                <input type="text" 
+                  placeholder="যেমন: ভেতর ৭৪%, বাইরে ৮১%" 
+                  value="${escapeHtml(shop.batteryReport || "")}"
+                  onchange="updateBatteryReport('${shop.id}', this.value)" />
+              </div>
+
+              <button class="btn btn-secondary" style="margin-top:14px;width:100%" 
+                onclick="deleteShop('${shop.id}')">
+                এই নোট মুছে ফেলো
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(text) {
+      if (!text) return "";
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function toggleShop(id) {
+      const card = document.getElementById(`shop-${id}`);
+      card.classList.toggle("open");
+    }
+
+    function toggleCheck(id, index, checked) {
+      const shop = shops.find(s => s.id === id);
+      if (!shop) return;
+      if (!shop.checklist) shop.checklist = Array(CHECKLIST_ITEMS.length).fill(false);
+      shop.checklist[index] = checked;
+      saveToStorage();
+      renderShops();
+      // Keep open
+      setTimeout(() => {
+        const card = document.getElementById(`shop-${id}`);
+        if (card) card.classList.add("open");
+      }, 10);
+    }
+
+    function updateBatteryReport(id, value) {
+      const shop = shops.find(s => s.id === id);
+      if (!shop) return;
+      shop.batteryReport = value;
+      saveToStorage();
+    }
+
+    function openModal(editId = null) {
+      document.getElementById("modal").classList.add("show");
+      document.getElementById("shopForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("modalTitle").textContent = "নতুন দোকান";
+      document.getElementById("fhd").checked = false;
+
+      if (editId) {
+        const shop = shops.find(s => s.id === editId);
+        if (shop) {
+          document.getElementById("editId").value = shop.id;
+          document.getElementById("modalTitle").textContent = "দোকান এডিট";
+          document.getElementById("shopName").value = shop.name;
+          document.getElementById("price").value = shop.price;
+          document.getElementById("processor").value = shop.processor;
+          document.getElementById("fhd").checked = shop.fhd;
+          document.getElementById("battery").value = shop.battery || "";
+          document.getElementById("replaceDays").value = shop.replaceDays || "";
+          document.getElementById("note").value = shop.note || "";
+        }
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("show");
+    }
+
+    function saveShop(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+      const data = {
+        name: document.getElementById("shopName").value.trim(),
+        price: parseInt(document.getElementById("price").value),
+        processor: document.getElementById("processor").value,
+        fhd: document.getElementById("fhd").checked,
+        battery: document.getElementById("battery").value ? parseInt(document.getElementById("battery").value) : null,
+        replaceDays: document.getElementById("replaceDays").value ? parseInt(document.getElementById("replaceDays").value) : null,
+        note: document.getElementById("note").value.trim()
+      };
+
+      if (editId) {
+        const shop = shops.find(s => s.id === editId);
+        if (shop) {
+          Object.assign(shop, data);
+        }
+      } else {
+        shops.push({
+          id: Date.now().toString(),
+          ...data,
+          checklist: Array(CHECKLIST_ITEMS.length).fill(false),
+          batteryReport: ""
+        });
+      }
+
+      saveToStorage();
+      closeModal();
+      renderShops();
+    }
+
+    function editShop(id) {
+      openModal(id);
+    }
+
+    function deleteShop(id) {
+      if (!confirm("এই দোকানের নোট মুছে ফেলবেন?")) return;
+      shops = shops.filter(s => s.id !== id);
+      saveToStorage();
+      renderShops();
+    }
+
+    // Close modal on overlay click
+    document.getElementById("modal").addEventListener("click", function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Initial render
+    renderShops();
+  </script>
+</body>
+</html>
